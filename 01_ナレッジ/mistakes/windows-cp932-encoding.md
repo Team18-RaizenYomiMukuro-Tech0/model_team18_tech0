@@ -4,7 +4,7 @@ type: knowledge
 origin: internal
 tags: [mistake]
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-08
 ---
 
 # Windows の Python が cp932 で読み書きして、日本語や記号で落ちる
@@ -20,6 +20,7 @@ updated: 2026-11-23
 - 読み込みで落ちる（2件）: `json.load(open('hive/fleet.json'))`、`open(…/e416.py).read()` が `UnicodeDecodeError: 'cp932' codec can't decode byte 0x86`（`encoding` を指定していない）。
 - 置換の対象が文字化けして見つからない（1件）: スクリプト `edit39.py` の中の文字列が `' / �� / 0 /'` になっていて `AssertionError`。
 - git が日本語のファイル名を `"02_\343\203\227…/仕様.md"` の形（8 進のエスケープ）で出し、それを `grep` に渡して `No such file or directory`（1件。`git diff --name-only --diff-filter=U` の結果をそのまま使った）。
+- 2026-11-26 にも 1 件、保存された道具の結果を読むスクリプトの `except` の中の `print` が `'\xb7'` で落ちた。主な失敗は JSON の読み方なので、回数は [[tool-results-json-extra-data]] で数えた（この型には足していない）。
 - Windows のタスクスケジューラの週1要約のログ（`digest-20261113-121941.log`）が文字化けしていて、`01_ナレッジ` のパスも化けて見え、「今週は記録なし（inbox が空/無し）」で終わっていた（1件。2026-11-13）。この時 inbox には 11-01 からの記録があった。
 
 ## 原因
