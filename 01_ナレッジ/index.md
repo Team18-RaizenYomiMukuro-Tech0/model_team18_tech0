@@ -17,7 +17,7 @@
 
 ## ミスの型（週1要約が更新。発生回数の多い順）
 
-- [出力は正常なのに終了コード 1 で記録される](mistakes/exit1-but-output-ok.md) — 153回。記録のノイズの可能性（要確認）
+- [出力は正常なのに終了コード 1 で記録される](mistakes/exit1-but-output-ok.md) — 154回。記録のノイズの可能性（要確認）
 - [使い捨ての Python スクリプトが失敗する](mistakes/python-adhoc-script-errors.md) — 39回（Node の使い捨てスクリプトも含む）
 - [一時ディレクトリのパスが無くなっている](mistakes/tmp-path-vanished.md) — 25回
 - [長い heredoc が Git Bash で「unexpected EOF」になり、何も実行されない](mistakes/bash-heredoc-unexpected-eof.md) — 20回（新規 2026-11-23。Windows 機）
