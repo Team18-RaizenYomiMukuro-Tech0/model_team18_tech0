@@ -61,9 +61,9 @@
 <!-- auto:mistakes start -->
 ## よくあるミス（自動更新・手書き禁止）
 
-発生2回以上の型（2026-11-26 の週1要約。Windows 機の分を含む。詳細は `01_ナレッジ/mistakes/`）:
+発生2回以上の型（2026-12-01 の週1要約。Windows 機の分を含む。詳細は `01_ナレッジ/mistakes/`）:
 
-- 使い捨ての Python／Node スクリプトが失敗（39回）— 絶対パスで開く・置換は先に件数を数える・同じエラーで打ち直さない → `python-adhoc-script-errors.md`
+- 使い捨ての Python／Node スクリプトが失敗（41回）— 絶対パスで開く・置換は先に件数を数える・同じエラーで打ち直さない・バッククォートを含む文は `python -c "…"` に書かない → `python-adhoc-script-errors.md`
 - 一時ディレクトリのパスが無くなっている（25回）— 使う直前に `mkdir -p`、絶対パスは変数のまま使う → `tmp-path-vanished.md`
 - 長い heredoc が Git Bash で「unexpected EOF」（20回）— 長い本文は Write ツールでファイルにしてから動かす → `bash-heredoc-unexpected-eof.md`
 - サンドボックスや証明書で外部通信が失敗（16回）— 許可ドメインの承認を取る・DB は先に `SELECT 1` → `sandbox-network-denied.md`
@@ -81,4 +81,5 @@
 - Python モジュールが無い（4回）— 実行前に import で確認 → `python-module-missing.md`
 - ディスクが満杯で git もコマンドも動かない（2回）— 大きく消す前に PM に伝える・終わった作業フォルダは未コミットを見てから消す → `disk-full-enospc.md`
 - 新しい worktree に node_modules・.venv が無い（2回）— 元の `.venv` を絶対パスで使う・`npx` の「will be installed」で止める → `worktree-missing-deps.md`
+- 保存された道具の結果を json.loads すると「Extra data」（2回）— 先頭の数行を見てから読む・1 つ目だけなら `raw_decode` → `tool-result-file-json-extra-data.md`
 <!-- auto:mistakes end -->

@@ -4,13 +4,13 @@ type: knowledge
 origin: internal
 tags: [mistake]
 created: 2026-11-16
-updated: 2026-11-23
+updated: 2026-12-01
 ---
 
 # 使い捨ての Python スクリプトが失敗する（相対パスのファイル無し・書き違い）
 
-- 発生回数: 39（2026-11-09〜11-15 の収集分で 15、2026-11-16〜11-22 の収集分で +9、Windows 機の収集分 2026-11-07〜11-22 で +15。Node の使い捨てスクリプトも同じ型に入れた）
-- 最終発生日: 2026-11-22
+- 発生回数: 41（2026-11-09〜11-15 の収集分で 15、2026-11-16〜11-22 の収集分で +9、Windows 機の収集分 2026-11-07〜11-22 で +15、Windows 機の 2026-11-26 の分で +2。Node の使い捨てスクリプトも同じ型に入れた）
+- 最終発生日: 2026-11-26
 - 収集源: claude-bash
 - デプロイ系: いいえ
 
@@ -30,6 +30,11 @@ updated: 2026-11-23
   - 書き違い（3件）: 色の値 `#fff`（3 桁）を 6 桁として `int(…,16)` → `ValueError`、PR 本文の f-string の中の `{share_id}` が `NameError`、関数の引数名の打ち間違い `unexpected keyword argument 'nodo'`。作っていた検査スクリプト `guard-worktree-remove.py` の `NameError: name 'native' is not defined` も同じ型
   - Windows 特有の文字コード・heredoc の崩れは別の型にした（[[windows-cp932-encoding]]・[[bash-heredoc-unexpected-eof]]）
 
+- 2026-12-01 の要約（Windows 機の 2件。どちらも 2026-11-26、`01_ナレッジ/mistakes/*.md` の文の書き換え）:
+  - 置換の対象が無い（1件）: 自作の `clean_mistakes.py` で `AssertionError: ('cli-tool-not-installed.md', '- Windows 機で docx を読む・作るときは、pandoc や sof', 0)`。対象の文が既に違っていた（推定。要確認）
+  - シェルの引用で本文が変わる（1件）: `python -X utf8 -I -c "…"` の中の置換前の文にバッククォート（`` `エージェント運用の決まり.md` ``）があり、bash がそれをコマンドとして実行（`command not found`）。文からその部分が消えて `AssertionError`
+  - 保存した道具の結果を `json.loads` して `Extra data` で落ちる型は別にした（[[tool-result-file-json-extra-data]]）
+
 ## 原因
 
 ログから: 直前の `cd` 先や一時ファイルの作成と、`python3` を呼ぶ場所・ファイル名が食い違っている（ファイル無しの 6 件）。残りは、その場で書いた変換スクリプトの文法・想定データの違い。2026-11-23 の分は、置換対象の HTML が前の置換で既に変わっていた／同じ部品が複数あった（推定。要確認）ことと、画面から日付を取る処理が値を取れなかったこと（原因は要確認）。`hive/agents/*/outbox` 配下の JSON を作る作業で多い（推定。要確認）。
@@ -44,3 +49,4 @@ updated: 2026-11-23
 - 環境変数は `os.environ.get("API")` で受け、無ければ分かる文を出して止める。ログの JSON は型が混ざる前提で `str()` にそろえてから比べる。
 - 文の中に `{…}` を含む本文を f-string で作らない（`{{share_id}}` と書くか、普通の文字列で足す）。
 - サーバーや画面の応答を読むときは、空でないことを確かめてから `json.loads` する。
+- 置換の文にバッククォート・`$`・`"` が入るときは `python -c "…"` に書かない。Write ツールでスクリプトをファイルにして `python -X utf8 -I <file>` で動かす（2026-11-26 の 1 件。[[bash-heredoc-unexpected-eof]] と同じ対策）。
