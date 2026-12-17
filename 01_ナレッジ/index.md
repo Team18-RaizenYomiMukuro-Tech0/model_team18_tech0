@@ -18,7 +18,7 @@
 ## ミスの型（週1要約が更新。発生回数の多い順）
 
 - [出力は正常なのに終了コード 1 で記録される](mistakes/exit1-but-output-ok.md) — 153回。記録のノイズの可能性（要確認）
-- [使い捨ての Python スクリプトが失敗する](mistakes/python-adhoc-script-errors.md) — 39回（Node の使い捨てスクリプトも含む）
+- [使い捨ての Python スクリプトが失敗する](mistakes/python-adhoc-script-errors.md) — 41回（Node の使い捨てスクリプトも含む）
 - [一時ディレクトリのパスが無くなっている](mistakes/tmp-path-vanished.md) — 25回
 - [長い heredoc が Git Bash で「unexpected EOF」になり、何も実行されない](mistakes/bash-heredoc-unexpected-eof.md) — 20回（新規 2026-11-23。Windows 機）
 - [サンドボックスや証明書のせいで外部通信が失敗する](mistakes/sandbox-network-denied.md) — 16回（Azure の DB への接続のタイムアウトを含む）
@@ -40,6 +40,7 @@
 - [同じファイルを触る PR を並べる・他の PR の上に積んで衝突する](mistakes/parallel-pr-conflict.md) — 2回（2026-11-10。手書き）
 - [利用者の判断を、質問の道具でなく返事の文章で聞いて止まる](mistakes/question-in-text-not-asked.md) — 2回（2026-11-23。手書き）
 - [新しい作業フォルダに node_modules や .venv が無く、テストが動かない](mistakes/worktree-missing-deps.md) — 2回（新規 2026-11-23。Windows 機）
+- [保存された道具の結果（tool-results）を json.loads して「Extra data」で落ちる](mistakes/tool-results-json-extra-data.md) — 2回（新規 2026-12-08。Windows 機）
 - [GitHub 側の一時的なエラー（502）で gh が失敗する](mistakes/github-transient-5xx.md) — 1回（新規 2026-11-23）
 - [画面確認で押したいボタンが別の要素に隠れていて押せない](mistakes/browser-element-covered.md) — 1回（新規 2026-11-23）
 - [担当の作業フォルダに自動で作られたファイルが残り、依頼が止まる](mistakes/untracked-file-blocks-assign.md) — 1回（2026-11-20。手書き）
